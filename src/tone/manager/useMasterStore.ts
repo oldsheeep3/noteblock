@@ -1,5 +1,5 @@
-import { useSyncExternalStore } from "react";
-import MasterInstance from "./master";
+import { useSyncExternalStore } from 'react';
+import MasterInstance from './master';
 
 const useMasterStore = () => {
   return useSyncExternalStore(

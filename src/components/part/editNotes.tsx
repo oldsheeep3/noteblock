@@ -1,11 +1,11 @@
-import { MusicNote, Add, Remove } from "@mui/icons-material";
-import Box from "@mui/material/Box";
-import IconButton from "@mui/material/IconButton";
-import { NOTE_BUTTON_GAP } from "../../constant/constant";
-import Mode from "../../tone/enum/mode";
-import MasterInstance from "../../tone/manager/master";
-import type PartManager from "../../tone/manager/partManager";
-import EditNote from "./editNote";
+import { MusicNote, Add, Remove } from '@mui/icons-material';
+import Box from '@mui/material/Box';
+import IconButton from '@mui/material/IconButton';
+import { NOTE_BUTTON_GAP } from '../../constant/constant';
+import Mode from '../../tone/enum/mode';
+import MasterInstance from '../../tone/manager/master';
+import type PartManager from '../../tone/manager/partManager';
+import EditNote from './editNote';
 
 interface Props {
   part: PartManager;
@@ -20,16 +20,16 @@ const EditNotes = (props: Props) => {
   const iconButtonStyle = {
     width: '3rem',
     height: '2rem',
-    color: "var(--text-h)",
-    backgroundColor: "var(--accent-bg)",
-    border: "1px solid var(--accent-border)",
-    borderRadius: "10px",
-    "&:hover": {
-      backgroundColor: "var(--accent-bg)",
-      borderColor: "var(--accent)",
-      filter: "brightness(1.06)",
+    color: 'var(--text-h)',
+    backgroundColor: 'var(--accent-bg)',
+    border: '1px solid var(--accent-border)',
+    borderRadius: '10px',
+    '&:hover': {
+      backgroundColor: 'var(--accent-bg)',
+      borderColor: 'var(--accent)',
+      filter: 'brightness(1.06)',
     },
-    "&.Mui-disabled": {
+    '&.Mui-disabled': {
       opacity: 0.45,
     },
   } as const;
@@ -58,7 +58,8 @@ const EditNotes = (props: Props) => {
             MasterInstance.setNotes(props.notes + 1);
           }}
         >
-          <MusicNote fontSize="small" /><Add fontSize="small" />
+          <MusicNote fontSize="small" />
+          <Add fontSize="small" />
         </IconButton>
         <IconButton
           sx={iconButtonStyle}
@@ -68,15 +69,20 @@ const EditNotes = (props: Props) => {
           }}
           disabled={props.notes <= 0}
         >
-          <MusicNote fontSize="small" /><Remove fontSize="small" />
+          <MusicNote fontSize="small" />
+          <Remove fontSize="small" />
         </IconButton>
       </Box>
       <Box sx={gridStyle}>
-        {
-          noteArr.map((note, i) => (
-            <EditNote key={crypto.randomUUID()} note={note} part={props.part} index={i} mode={props.mode}/>
-          ))
-        }
+        {noteArr.map((note, i) => (
+          <EditNote
+            key={crypto.randomUUID()}
+            note={note}
+            part={props.part}
+            index={i}
+            mode={props.mode}
+          />
+        ))}
       </Box>
     </Box>
   );

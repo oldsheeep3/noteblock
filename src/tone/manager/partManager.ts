@@ -1,8 +1,8 @@
-import { PolySynth, Sequence } from "tone";
-import type Inst from "../enum/inst";
-import Mode from "../enum/mode";
-import Note from "../enum/note";
-import noteMap from "../../util/noteMap";
+import { PolySynth, Sequence } from 'tone';
+import type Inst from '../enum/inst';
+import Mode from '../enum/mode';
+import Note from '../enum/note';
+import noteMap from '../../util/noteMap';
 
 export type PartSnapshot = {
   type: string;
@@ -53,17 +53,21 @@ class PartManager {
   private convNotes() {
     return this.notes.flatMap((note) => {
       return noteMap[note];
-    })
+    });
   }
   setSequence() {
     if (this.sequence) {
       this.sequence.dispose();
     }
-    this.sequence = new Sequence((time, note) => {
-      if(note) {
-        this.synth.triggerAttackRelease(note, "8n", time);
-      }
-    }, this.convNotes(), "8n").start(0);
+    this.sequence = new Sequence(
+      (time, note) => {
+        if (note) {
+          this.synth.triggerAttackRelease(note, '8n', time);
+        }
+      },
+      this.convNotes(),
+      '8n',
+    ).start(0);
     this.sequence.loop = false;
   }
 

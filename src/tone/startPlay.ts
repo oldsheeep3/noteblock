@@ -1,5 +1,5 @@
-import { getTransport, start } from "tone";
-import MasterInstance from "./manager/master";
+import { getTransport, start } from 'tone';
+import MasterInstance from './manager/master';
 
 const handleStartPlay = async (bpm?: number) => {
   const { tempo, parts, notes } = MasterInstance.getSnapshot();
@@ -15,7 +15,7 @@ const handleStartPlay = async (bpm?: number) => {
   });
 
   // 8n x notes 分の長さだけ再生して自動停止する
-  const totalSeconds = notes * (60 / transport.bpm.value) / 2;
+  const totalSeconds = (notes * (60 / transport.bpm.value)) / 2;
   transport.scheduleOnce(() => {
     transport.stop();
     transport.position = 0;

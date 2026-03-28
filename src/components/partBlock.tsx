@@ -1,13 +1,13 @@
-import type PartManager from "../tone/manager/partManager";
-import usePartStore from "../tone/manager/usePartStore";
-import SelectInst from "./part/selectType";
-import MasterInstance from "../tone/manager/master";
-import Inst from "../tone/enum/inst";
-import EditNotes from "./part/editNotes";
-import Mode from "../tone/enum/mode";
-import { NOTE_BUTTON_GAP, PART_MENU_WIDTH } from "../constant/constant";
-import { DeleteForever, Edit, Preview, VolumeOff, VolumeUp } from "@mui/icons-material";
-import { Box, IconButton } from "@mui/material";
+import type PartManager from '../tone/manager/partManager';
+import usePartStore from '../tone/manager/usePartStore';
+import SelectInst from './part/selectType';
+import MasterInstance from '../tone/manager/master';
+import Inst from '../tone/enum/inst';
+import EditNotes from './part/editNotes';
+import Mode from '../tone/enum/mode';
+import { NOTE_BUTTON_GAP, PART_MENU_WIDTH } from '../constant/constant';
+import { DeleteForever, Edit, Preview, VolumeOff, VolumeUp } from '@mui/icons-material';
+import { Box, IconButton } from '@mui/material';
 
 interface Props {
   part: PartManager;
@@ -22,17 +22,17 @@ const Part = (props: Props) => {
   const iconButtonStyle = {
     width: '2rem',
     height: '2rem',
-    color: "var(--text-h)",
-    backgroundColor: "var(--accent-bg)",
-    border: "1px solid var(--accent-border)",
-    borderRadius: "10px",
-    "&:hover": {
-      backgroundColor: "var(--accent-bg)",
-      borderColor: "var(--accent)",
-      filter: "brightness(1.06)",
+    color: 'var(--text-h)',
+    backgroundColor: 'var(--accent-bg)',
+    border: '1px solid var(--accent-border)',
+    borderRadius: '10px',
+    '&:hover': {
+      backgroundColor: 'var(--accent-bg)',
+      borderColor: 'var(--accent)',
+      filter: 'brightness(1.06)',
     },
   } as const;
-  
+
   const partStyle = {
     display: 'flex',
     flexDirection: 'row',
@@ -72,7 +72,7 @@ const Part = (props: Props) => {
             </IconButton>
             <IconButton
               sx={iconButtonStyle}
-              aria-label={snapshot.isMuted ? "ミュート解除" : "ミュート"}
+              aria-label={snapshot.isMuted ? 'ミュート解除' : 'ミュート'}
               onClick={() => {
                 props.part.toggleMute();
               }}
@@ -81,12 +81,16 @@ const Part = (props: Props) => {
             </IconButton>
             <IconButton
               sx={iconButtonStyle}
-              aria-label={snapshot.mode === Mode.Edit ? "プレビュー表示" : "編集表示"}
+              aria-label={snapshot.mode === Mode.Edit ? 'プレビュー表示' : '編集表示'}
               onClick={() => {
                 props.part.setMode(snapshot.mode === Mode.Edit ? Mode.View : Mode.Edit);
               }}
             >
-              {snapshot.mode === Mode.Edit ? <Edit fontSize="small" /> : <Preview fontSize="small" />}
+              {snapshot.mode === Mode.Edit ? (
+                <Edit fontSize="small" />
+              ) : (
+                <Preview fontSize="small" />
+              )}
             </IconButton>
           </Box>
         </Box>

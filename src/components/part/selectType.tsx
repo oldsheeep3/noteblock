@@ -1,5 +1,5 @@
-import { MenuItem, Select } from "@mui/material";
-import Inst from "../../tone/enum/inst";
+import { MenuItem, Select } from '@mui/material';
+import Inst from '../../tone/enum/inst';
 
 interface Props {
   value?: Inst;
@@ -8,29 +8,29 @@ interface Props {
 
 const SelectInst = (props: Props) => {
   const instList = Object.values(Inst);
-  const formatInstLabel = (inst: Inst) => inst.replaceAll("_", " ");
+  const formatInstLabel = (inst: Inst) => inst.replaceAll('_', ' ');
 
   const selectStyle = {
     minWidth: 180,
     height: '2rem',
-    color: "var(--text-h)",
-    backgroundColor: "var(--accent-bg)",
-    borderRadius: "10px",
-    ".MuiOutlinedInput-notchedOutline": {
-      borderColor: "var(--accent-border)",
+    color: 'var(--text-h)',
+    backgroundColor: 'var(--accent-bg)',
+    borderRadius: '10px',
+    '.MuiOutlinedInput-notchedOutline': {
+      borderColor: 'var(--accent-border)',
     },
-    "&:hover .MuiOutlinedInput-notchedOutline": {
-      borderColor: "var(--accent)",
+    '&:hover .MuiOutlinedInput-notchedOutline': {
+      borderColor: 'var(--accent)',
     },
-    "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
-      borderColor: "var(--accent)",
-      borderWidth: "2px",
+    '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
+      borderColor: 'var(--accent)',
+      borderWidth: '2px',
     },
-    ".MuiSvgIcon-root": {
-      color: "var(--text-h)",
+    '.MuiSvgIcon-root': {
+      color: 'var(--text-h)',
     },
   } as const;
-    
+
   return (
     <Select
       labelId="inst-select-label"
@@ -45,13 +45,13 @@ const SelectInst = (props: Props) => {
           key={inst}
           value={inst}
           sx={{
-            textTransform: "capitalize",
-            "&.Mui-selected": {
-              backgroundColor: "var(--accent-bg)",
-              color: "var(--text-h)",
+            textTransform: 'capitalize',
+            '&.Mui-selected': {
+              backgroundColor: 'var(--accent-bg)',
+              color: 'var(--text-h)',
             },
-            "&.Mui-selected:hover": {
-              backgroundColor: "var(--accent-bg)",
+            '&.Mui-selected:hover': {
+              backgroundColor: 'var(--accent-bg)',
             },
           }}
         >

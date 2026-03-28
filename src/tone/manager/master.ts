@@ -1,4 +1,4 @@
-import type PartManager from "./partManager";
+import type PartManager from './partManager';
 
 export type MasterSnapshot = {
   tempo: number;
@@ -50,7 +50,7 @@ class Master {
       return;
     }
     if (notes < 0) {
-      throw new Error("notes must be at least 0");
+      throw new Error('notes must be at least 0');
     }
     this.parts.forEach((part) => {
       part.setNotesLength(notes);
