@@ -1,6 +1,8 @@
+import { PolySynth, Sequence } from "tone";
 import type Inst from "../enum/inst";
 import Mode from "../enum/mode";
 import Note from "../enum/note";
+import noteMap from "../../util/noteMap";
 
 export type PartSnapshot = {
   type: string;
@@ -24,11 +26,16 @@ class PartManager {
 
   private mode: Mode;
 
+  private readonly synth: PolySynth; // 音色変更後程対応予定
+
+  private sequence: Sequence | null = null;
+
   constructor(type: Inst, notesLength: number) {
     this.type = type;
     this.notes = new Array(notesLength).fill(Note.Rest);
     this.isMuted = false;
     this.mode = Mode.View;
+    this.synth = new PolySynth().toDestination();
     this.snapshot = {
       type: this.type,
       notes: this.notes,
@@ -41,6 +48,23 @@ class PartManager {
 
   getUUID() {
     return this.uuid;
+  }
+
+  private convNotes() {
+    return this.notes.flatMap((note) => {
+      return noteMap[note];
+    })
+  }
+  setSequence() {
+    if (this.sequence) {
+      this.sequence.dispose();
+    }
+    this.sequence = new Sequence((time, note) => {
+      if(note) {
+        this.synth.triggerAttackRelease(note, "8n", time);
+      }
+    }, this.convNotes(), "8n").start(0);
+    this.sequence.loop = false;
   }
 
   changeType(type: Inst) {
