@@ -1,0 +1,27 @@
+enum Inst {
+	HARP = "harp",
+	BASS = "bass",
+	BASEDRUM = "basedrum",
+	SNARE = "snare",
+	HAT = "hat",
+	GUITAR = "guitar",
+	FLUTE = "flute",
+	BELL = "bell",
+	CHIME = "chime",
+	XYLOPHONE = "xylophone",
+	IRON_XYLOPHONE = "iron_xylophone",
+	COW_BELL = "cow_bell",
+	DIDGERIDOO = "didgeridoo",
+	BIT = "bit",
+	BANJO = "banjo",
+	PLING = "pling",
+	ZOMBIE = "zombie",
+	SKELETON = "skeleton",
+	CREEPER = "creeper",
+	DRAGON = "dragon",
+	WITHER_SKELETON = "wither_skeleton",
+	PIGLIN = "piglin",
+	CUSTOM_HEAD = "custom_head",
+}
+
+export default Inst;
